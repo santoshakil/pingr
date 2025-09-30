@@ -1,0 +1,46 @@
+name: PingBindings
+description: FFI bindings for pingr library
+output: 'lib/ping_bindings_generated.dart'
+headers:
+  entry-points:
+    - '../../../crates/pingr_ffi/pingr_ffi.h'
+  include-directives:
+    - '../../../crates/pingr_ffi/pingr_ffi.h'
+
+preamble: |
+  // ignore_for_file: always_specify_types
+  // ignore_for_file: camel_case_types
+  // ignore_for_file: non_constant_identifier_names
+
+comments:
+  style: any
+  length: full
+
+structs:
+  include:
+    - PingConfig
+    - PingEvent
+    - ProgressEvent
+    - SummaryEvent
+    - ErrorEvent
+
+unions:
+  include:
+    - EventData
+
+enums:
+  include:
+    - EventType
+
+functions:
+  include:
+    - ping_create_session
+    - ping_start_probe
+    - ping_probe_once
+    - ping_poll_next
+    - ping_stop_session
+    - ping_free
+
+typedefs:
+  include:
+    - PingSession

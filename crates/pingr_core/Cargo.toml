@@ -1,0 +1,26 @@
+[package]
+name = "pingr_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Core no_std ICMP ping engine"
+keywords = ["ping", "icmp", "network", "no_std"]
+categories = ["network-programming", "no-std"]
+
+[lib]
+name = "pingr_core"
+path = "src/lib.rs"
+
+[features]
+default = ["icmpv4", "icmpv6", "stats"]
+icmpv4 = []
+icmpv6 = []
+stats = []
+control-ttl = []
+alloc = []
+std = ["alloc"]
+
+[dependencies]

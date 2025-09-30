@@ -1,0 +1,20 @@
+[target.aarch64-apple-ios]
+rustflags = ["-C", "link-arg=-Wl,-dead_strip"]
+
+[target.x86_64-apple-ios]
+rustflags = ["-C", "link-arg=-Wl,-dead_strip"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-dead_strip"]
+
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-dead_strip"]
+
+[target.aarch64-linux-android]
+linker = "aarch64-linux-android-clang"
+
+[build]
+incremental = false
+
+[profile.release]
+incremental = false

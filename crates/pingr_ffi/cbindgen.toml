@@ -1,0 +1,10 @@
+language = "C"
+include_guard = "PING_FFI_H"
+header = "/* Ping FFI - C bindings for cross-platform ICMP ping */"
+autogen_warning = "/* This file is auto-generated. Do not edit manually. */"
+
+[export]
+include = ["PingConfig", "PingEvent", "EventType", "EventData", "ProgressEvent", "SummaryEvent", "ErrorEvent"]
+
+[export.rename]
+"PingSession" = "PingSession"

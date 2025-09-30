@@ -1,0 +1,35 @@
+[package]
+name = "pingr_os"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Platform-specific ping backends"
+keywords = ["ping", "icmp", "network"]
+categories = ["network-programming"]
+
+[lib]
+name = "pingr_os"
+path = "src/lib.rs"
+
+[features]
+default = ["backend-unix-sys", "backend-fallback"]
+backend-unix-sys = []
+backend-windows-icmp = []
+backend-fallback = []
+control-ttl = ["pingr_core/control-ttl"]
+
+[dependencies]
+pingr_core = { path = "../pingr_core", version = "0.1.0" }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+] }
