@@ -57,16 +57,42 @@ typedef struct PingEvent {
   union EventData data;
 } PingEvent;
 
+/**
+ * # Safety
+ * `cfg` must be either null or point to a valid PingConfig
+ */
 struct PingSession *ping_create_session(const struct PingConfig *cfg);
 
-int32_t ping_start_probe(struct PingSession *session, const char *target, uintptr_t target_len);
+/**
+ * # Safety
+ * `session` must point to a valid PingSession, `target` must point to valid UTF-8 bytes of length `target_len`
+ */
+int32_t ping_start_probe(struct PingSession *session,
+                         const char *target,
+                         uintptr_t target_len);
 
+/**
+ * # Safety
+ * `session` must point to a valid PingSession
+ */
 int32_t ping_probe_once(struct PingSession *session);
 
+/**
+ * # Safety
+ * `session` and `out` must point to valid PingSession and PingEvent respectively
+ */
 int32_t ping_poll_next(struct PingSession *session, struct PingEvent *out);
 
+/**
+ * # Safety
+ * `session` must point to a valid PingSession
+ */
 void ping_stop_session(struct PingSession *session);
 
+/**
+ * # Safety
+ * `session` must point to a valid PingSession and must not be used after this call
+ */
 void ping_free(struct PingSession *session);
 
 #endif  /* PING_FFI_H */

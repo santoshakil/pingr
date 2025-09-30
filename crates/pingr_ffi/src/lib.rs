@@ -91,8 +91,10 @@ pub struct PingSession {
     inner: Arc<Mutex<SessionInner>>,
 }
 
+/// # Safety
+/// `cfg` must be either null or point to a valid PingConfig
 #[no_mangle]
-pub extern "C" fn ping_create_session(cfg: *const PingConfig) -> *mut PingSession {
+pub unsafe extern "C" fn ping_create_session(cfg: *const PingConfig) -> *mut PingSession {
     let result = panic::catch_unwind(|| {
         let cfg = if cfg.is_null() {
             PingConfig::default()
@@ -125,8 +127,10 @@ pub extern "C" fn ping_create_session(cfg: *const PingConfig) -> *mut PingSessio
     result.unwrap_or(ptr::null_mut())
 }
 
+/// # Safety
+/// `session` must point to a valid PingSession, `target` must point to valid UTF-8 bytes of length `target_len`
 #[no_mangle]
-pub extern "C" fn ping_start_probe(
+pub unsafe extern "C" fn ping_start_probe(
     session: *mut PingSession,
     target: *const c_char,
     target_len: usize,
@@ -164,8 +168,10 @@ pub extern "C" fn ping_start_probe(
     result.unwrap_or(-1)
 }
 
+/// # Safety
+/// `session` must point to a valid PingSession
 #[no_mangle]
-pub extern "C" fn ping_probe_once(session: *mut PingSession) -> i32 {
+pub unsafe extern "C" fn ping_probe_once(session: *mut PingSession) -> i32 {
     let result = panic::catch_unwind(|| {
         if session.is_null() {
             return -1;
@@ -213,8 +219,10 @@ pub extern "C" fn ping_probe_once(session: *mut PingSession) -> i32 {
     result.unwrap_or(-1)
 }
 
+/// # Safety
+/// `session` and `out` must point to valid PingSession and PingEvent respectively
 #[no_mangle]
-pub extern "C" fn ping_poll_next(session: *mut PingSession, out: *mut PingEvent) -> i32 {
+pub unsafe extern "C" fn ping_poll_next(session: *mut PingSession, out: *mut PingEvent) -> i32 {
     let result = panic::catch_unwind(|| {
         if session.is_null() || out.is_null() {
             return -1;
@@ -237,8 +245,10 @@ pub extern "C" fn ping_poll_next(session: *mut PingSession, out: *mut PingEvent)
     result.unwrap_or(-1)
 }
 
+/// # Safety
+/// `session` must point to a valid PingSession
 #[no_mangle]
-pub extern "C" fn ping_stop_session(session: *mut PingSession) {
+pub unsafe extern "C" fn ping_stop_session(session: *mut PingSession) {
     let _ = panic::catch_unwind(|| {
         if !session.is_null() {
             let session = unsafe { &*session };
@@ -249,8 +259,10 @@ pub extern "C" fn ping_stop_session(session: *mut PingSession) {
     });
 }
 
+/// # Safety
+/// `session` must point to a valid PingSession and must not be used after this call
 #[no_mangle]
-pub extern "C" fn ping_free(session: *mut PingSession) {
+pub unsafe extern "C" fn ping_free(session: *mut PingSession) {
     let _ = panic::catch_unwind(|| {
         if !session.is_null() {
             unsafe {
